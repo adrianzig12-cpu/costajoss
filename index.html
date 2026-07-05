@@ -197,9 +197,10 @@ section{padding:4.6rem 0}
 
 /* TOUR */
 .tour{background:var(--sand-2)}
-.tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;grid-template-areas:"intro device"}
-.tour-intro{grid-area:intro}
-.tour-device{grid-area:device;display:flex;justify-content:center}
+.tour-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;row-gap:1.4rem;align-items:center;grid-template-areas:"intro device" "guide device"}
+.tour-intro{grid-area:intro;align-self:end}
+.tour-device{grid-area:device;grid-row:1/3;display:flex;justify-content:center;align-items:center}
+.tour-guide{grid-area:guide;align-self:start}
 .tour-world-tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.3em .8em;border-radius:99px;margin-bottom:1rem}
 .tag-sell{background:var(--sea);color:#cfeef0} .tag-ops{background:var(--sunset);color:#fff}
 .tour-intro h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:.7rem}
@@ -277,8 +278,14 @@ footer .brand{justify-content:center;color:#fff;margin-bottom:.6rem}
   .worlds,.pains,.feat-split,.numbers{grid-template-columns:1fr}
   .steps4,.stage-row{grid-template-columns:1fr 1fr}
   .paygain{grid-template-columns:1fr}
-  .tour-grid{grid-template-columns:1fr;grid-template-areas:"intro" "device" "guide";gap:1.6rem}
-  .tour-guide{grid-area:guide;position:sticky;bottom:0;background:var(--sand-2);padding:1rem 0;z-index:10}
+  .tour{padding-bottom:5rem}
+  .tour-grid{grid-template-columns:1fr;grid-template-areas:"intro" "device";row-gap:1.1rem}
+  .tour-intro{text-align:center;align-self:auto}
+  .tour-device{grid-row:auto}
+  .phone{width:264px}
+  .screen{height:498px}
+  .tour-guide{position:fixed;left:0;right:0;bottom:0;background:rgba(251,243,231,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -14px rgba(8,49,59,.5);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));z-index:60;transform:translateY(130%);transition:transform .28s ease}
+  .tour-guide.visible{transform:translateY(0)}
   .tour-ctrl{margin-top:0;justify-content:center}
 }
 @media(max-width:560px){.steps4,.stage-row{grid-template-columns:1fr}}
@@ -409,13 +416,13 @@ footer .brand{justify-content:center;color:#fff;margin-bottom:.6rem}
         <span class="tour-world-tag tag-sell" id="tourTag">Vertiente 1 · Comprador</span>
         <h2 id="tourTitle">Tu proyecto, en Acapulco Diamante</h2>
         <p id="tourBody">Así ve un comprador el portal de Costa Joss desde su celular: el proyecto, sus dos torres y las habitaciones disponibles de un vistazo.</p>
-        <div class="tour-guide">
-          <div class="tour-ctrl">
-            <button id="prev" onclick="tourStep(tourI-1,true)" aria-label="Anterior">‹</button>
-            <button id="next" onclick="tourStep(tourI+1,true)" aria-label="Siguiente">›</button>
-            <div class="dots" id="dots"></div>
-            <span class="step-count" id="stepCount">Paso 1 de 8</span>
-          </div>
+      </div>
+      <div class="tour-guide" id="tourGuide">
+        <div class="tour-ctrl">
+          <button id="prev" onclick="tourStep(tourI-1,true)" aria-label="Anterior">‹</button>
+          <button id="next" onclick="tourStep(tourI+1,true)" aria-label="Siguiente">›</button>
+          <div class="dots" id="dots"></div>
+          <span class="step-count" id="stepCount">Paso 1 de 8</span>
         </div>
       </div>
       <div class="tour-device">
@@ -750,7 +757,6 @@ function tourStep(i,scroll){
   document.getElementById("prev").disabled=(i===0);
   var d=""; TOUR.forEach(function(_,k){d+='<i class="'+(k===i?"on":"")+'"></i>'}); document.getElementById("dots").innerHTML=d;
   if(t.spot){ var el=document.querySelector(t.spot); if(el){el.classList.add("spotlight");spotEl=el;} }
-  if(scroll && window.innerWidth<=900){ document.querySelector(".tour-device").scrollIntoView({behavior:"smooth",block:"center"}); }
 }
 function startTour(){
   document.getElementById("recorrido").scrollIntoView({behavior:"smooth"});
@@ -768,6 +774,25 @@ document.addEventListener("keydown",function(e){
     if(e.key==="ArrowLeft")tourStep(tourI-1,false);
   }
 });
+
+// ---- Barra de navegación fija en móvil (aparece solo dentro del recorrido) + swipe táctil ----
+(function(){
+  var guide=document.getElementById("tourGuide"), sec=document.getElementById("recorrido");
+  if(guide && sec && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es){es.forEach(function(en){guide.classList.toggle("visible",en.isIntersecting)})},{threshold:0,rootMargin:"-8% 0px -8% 0px"}).observe(sec);
+  }
+  var sc=document.querySelector(".tour-device .screen");
+  if(sc){
+    var x0=null,y0=null;
+    sc.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+    sc.addEventListener("touchend",function(e){
+      if(x0===null)return;
+      var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4){ tourStep(dx<0?tourI+1:tourI-1,false); }
+      x0=y0=null;
+    },{passive:true});
+  }
+})();
 
 // ---- init ----
 buildGrid(); buildCal(); tourStep(0,false);
