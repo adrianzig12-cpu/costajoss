@@ -1,0 +1,774 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costa Joss — Un edificio, dos negocios</title>
+<style>
+:root{
+  --sea:#0E4D5C;        /* mar profundo — fondo héroe/cierre */
+  --sea-deep:#08313B;   /* más oscuro */
+  --sunset:#E8663A;     /* terracota atardecer — primario */
+  --sunset-lt:#F4A259;  /* dorado arena */
+  --gold:#F2C14E;       /* sol */
+  --sand:#FBF3E7;       /* arena — fondo claro */
+  --sand-2:#F3E7D3;     /* arena media (chips) */
+  --foam:#FFFFFF;       /* espuma */
+  --ink:#213038;        /* texto */
+  --ink-soft:#5C6B71;   /* texto secundario */
+  --palm:#2E7D6F;       /* verde palma — disponible / ocupada */
+  --palm-lt:#E3F0EC;
+  --sold:#B85C4A;       /* arcilla — vendida */
+  --sold-lt:#F6E4DF;
+  --hold:#E3A82B;       /* ámbar — apartada / mantenimiento */
+  --hold-lt:#FBEFCF;
+  --blue:#3B7DD8;       /* azul — reservada */
+  --blue-lt:#E4EEFB;
+  --line:#E7DBC7;
+  --serif:"Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --shadow:0 18px 50px -18px rgba(8,49,59,.45);
+  --shadow-sm:0 8px 22px -10px rgba(8,49,59,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+.serif-i{font-style:italic}
+a{color:inherit}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--sunset)}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:0;cursor:pointer;font-family:var(--sans);font-weight:650;font-size:1rem;padding:.85em 1.4em;border-radius:999px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--sunset);color:#fff;box-shadow:0 10px 24px -10px rgba(232,102,58,.8)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn-lg{padding:1.05em 1.7em;font-size:1.05rem}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(251,243,231,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--serif);font-size:1.35rem;letter-spacing:.01em}
+.brand .mark{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:1.6rem;font-size:.92rem;font-weight:550}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--sunset)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fdf3e6;background:
+  radial-gradient(120% 90% at 78% 8%, rgba(242,193,78,.35), transparent 46%),
+  radial-gradient(90% 70% at 15% 100%, rgba(232,102,58,.35), transparent 55%),
+  linear-gradient(160deg,var(--sea) 0%, var(--sea-deep) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4rem);color:#fff}
+.hero p.sub{font-size:1.12rem;color:#e7dccb;max-width:34ch;margin:1.1rem 0 0}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.sun{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#F2C14E,#E8663A 65%,transparent 72%);filter:blur(2px);opacity:.55;top:-90px;right:-60px;pointer-events:none}
+.hero-badges{display:flex;gap:1.4rem;margin-top:2rem;flex-wrap:wrap}
+.hero-badges div{font-size:.86rem;color:#e7dccb}
+.hero-badges b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold)}
+
+/* DEVICE */
+.device-col{display:flex;justify-content:center}
+.phone{width:300px;max-width:78vw;background:#0c1417;border-radius:38px;padding:12px;box-shadow:var(--shadow);position:relative;border:1px solid rgba(255,255,255,.08)}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:6px;background:#333;border-radius:99px;z-index:6}
+.screen{background:var(--sand);border-radius:28px;overflow:hidden;height:560px;position:relative;display:flex;flex-direction:column}
+.scr-top{padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;font-size:.7rem;font-weight:700;letter-spacing:.02em}
+.scr-body{flex:1;overflow:hidden;position:relative}
+.scr-page{position:absolute;inset:0;padding:6px 14px 14px;overflow:auto;display:none}
+.scr-page.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scr-nav{display:flex;border-top:1px solid var(--line);background:var(--foam)}
+.scr-nav button{flex:1;border:0;background:transparent;padding:8px 0 10px;font-size:.6rem;font-weight:650;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.scr-nav button .ic{font-size:1.05rem}
+.scr-nav button.on{color:var(--sunset)}
+.mini-h{font-family:var(--serif);font-size:1.15rem;margin:2px 0 2px}
+.muted{color:var(--ink-soft)}
+.pill{display:inline-block;font-size:.62rem;font-weight:700;padding:.18em .6em;border-radius:99px;letter-spacing:.02em}
+.pill.free{background:var(--palm-lt);color:var(--palm)}
+.pill.hold{background:var(--hold-lt);color:#9a6d0f}
+.pill.sold{background:var(--sold-lt);color:var(--sold)}
+
+/* Portal hero screen */
+.pshero{border-radius:16px;overflow:hidden;position:relative;height:150px;margin-top:6px;background:
+  radial-gradient(120% 80% at 80% 10%,rgba(242,193,78,.6),transparent 50%),
+  linear-gradient(160deg,#1a6072,#0E4D5C)}
+.pshero .sun2{position:absolute;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#F2C14E,#E8663A 70%);top:16px;right:18px;opacity:.85}
+.pshero .wave{position:absolute;left:0;right:0;bottom:0;height:34px;background:
+  radial-gradient(60px 30px at 20% 0,rgba(255,255,255,.18),transparent),
+  radial-gradient(60px 30px at 60% 30%,rgba(255,255,255,.14),transparent);background-color:#0b3f4c}
+.pshero .lbl{position:absolute;left:14px;bottom:10px;color:#fff}
+.pshero .lbl b{font-family:var(--serif);font-size:1.05rem;display:block}
+
+/* Plano grid */
+.plano-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px}
+.counter{font-size:.66rem;font-weight:700;color:var(--palm);background:var(--palm-lt);padding:.25em .6em;border-radius:99px}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.torre-h{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sea);margin:8px 0 2px}
+.unit{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;background:var(--foam);text-align:left;transition:.15s;position:relative}
+.unit:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.unit .dot{width:9px;height:9px;border-radius:50%;position:absolute;top:10px;right:10px}
+.unit.free .dot{background:var(--palm)} .unit.hold .dot{background:var(--hold)} .unit.sold .dot{background:var(--sold)}
+.unit .nm{font-family:var(--serif);font-size:.98rem;line-height:1}
+.unit .mt{font-size:.58rem;color:var(--ink-soft);margin-top:3px}
+.unit .pr{font-size:.66rem;font-weight:700;margin-top:5px}
+.unit.sold{opacity:.62}
+.legend{display:flex;gap:12px;margin-top:10px;font-size:.6rem;color:var(--ink-soft)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* Ficha */
+.ficha-img{height:110px;border-radius:14px;background:
+  radial-gradient(100% 80% at 75% 15%,rgba(242,193,78,.5),transparent 55%),
+  linear-gradient(160deg,#1a6072,#0E4D5C);position:relative;margin-top:4px}
+.ficha-img .sun2{position:absolute;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#F2C14E,#E8663A 70%);top:12px;right:16px}
+.spec{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.spec .s{background:var(--sand-2);border-radius:8px;padding:.35em .6em;font-size:.64rem;font-weight:600}
+.price-big{font-family:var(--serif);font-size:1.7rem;margin:6px 0 2px}
+
+/* Flujo de retorno (conceptual, sin montos) */
+.flow{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.flow-step{display:flex;gap:8px;align-items:flex-start;background:var(--foam);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.flow-step .fic{font-size:1.1rem;flex:none;line-height:1.2}
+.flow-step b{font-size:.74rem}
+.flow-step p{font-size:.6rem;margin:1px 0 0;color:var(--ink-soft)}
+.flow-step.result{background:var(--palm-lt);border-color:var(--palm)}
+.flow-op,.flow-eq{text-align:center;font-weight:800;color:var(--ink-soft);font-size:.85rem;line-height:.4;margin:-1px 0}
+
+/* Admin dash */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.kpi{background:var(--foam);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.kpi .k{font-size:.58rem;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-family:var(--serif);font-size:1.35rem;line-height:1.1;margin-top:2px}
+.kpi .d{font-size:.58rem;font-weight:700}
+.up{color:var(--palm)} .down{color:var(--sold)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:38px;margin-top:10px}
+.spark i{flex:1;background:linear-gradient(var(--sunset-lt),var(--sunset));border-radius:3px 3px 0 0;opacity:.85}
+.arrivals{margin-top:10px}
+.arr{display:flex;align-items:center;justify-content:space-between;background:var(--foam);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-top:6px;font-size:.7rem}
+.arr .who b{font-family:var(--serif);font-weight:400}
+.arr button{border:0;background:var(--palm);color:#fff;font-size:.6rem;font-weight:700;padding:.4em .7em;border-radius:99px;cursor:pointer}
+
+/* Calendario ocupación */
+.cal{margin-top:8px;font-size:.58rem}
+.cal-grid{display:grid;grid-template-columns:52px repeat(7,1fr);gap:3px}
+.cal-grid .hd{color:var(--ink-soft);font-weight:700;text-align:center;padding-bottom:2px}
+.cal-grid .rm{font-weight:700;display:flex;align-items:center}
+.cal-cell{height:20px;border-radius:4px;background:#efe6d6}
+.cal-cell.res{background:var(--blue)} .cal-cell.occ{background:var(--palm)} .cal-cell.mnt{background:var(--hold)}
+.cal-legend{display:flex;gap:10px;margin-top:9px;font-size:.58rem;color:var(--ink-soft)}
+.cal-legend span{display:flex;align-items:center;gap:4px}.cal-legend i{width:8px;height:8px;border-radius:2px}
+
+/* Finanzas */
+.fin-bars{display:flex;gap:14px;align-items:flex-end;height:120px;margin:10px 0;padding:0 10px}
+.fin-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.fin-col .bar{width:70%;border-radius:6px 6px 0 0}
+.fin-col .bar.inc{background:linear-gradient(var(--palm),#256a5e)}
+.fin-col .bar.exp{background:linear-gradient(var(--sunset-lt),var(--sunset))}
+.fin-col .lb{font-size:.6rem;color:var(--ink-soft);font-weight:700}
+.fin-line{display:flex;justify-content:space-between;align-items:center;font-size:.68rem;padding:5px 0;border-bottom:1px dashed var(--line)}
+.fin-line .ok{color:var(--palm);font-weight:700;font-size:.6rem}
+.fin-line.net{font-weight:800;border-bottom:0;font-size:.82rem}
+.bridge{background:var(--hold-lt);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:.64rem;line-height:1.4}
+.bridge b{color:#8a5d0a}
+
+/* SECTIONS */
+section{padding:4.6rem 0}
+.sec-head{max-width:60ch;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.sec-head p{color:var(--ink-soft);font-size:1.08rem;margin-top:.8rem}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* two-worlds intro */
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.world-card{border-radius:20px;padding:2rem;color:#fff;position:relative;overflow:hidden}
+.world-card.sell{background:linear-gradient(150deg,#1a6072,var(--sea-deep))}
+.world-card.ops{background:linear-gradient(150deg,var(--sunset),#b64a26)}
+.world-card h3{font-size:1.5rem;color:#fff;margin-bottom:.5rem}
+.world-card p{color:rgba(255,255,255,.9);font-size:.98rem}
+.world-card ul{margin:1rem 0 0;padding-left:1.1rem;font-size:.9rem;color:rgba(255,255,255,.9)}
+.world-card li{margin:.3rem 0}
+.world-tag{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.8}
+
+/* pains */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.pain-col h3{font-size:1.25rem;margin-bottom:1rem;display:flex;gap:.5rem;align-items:center}
+.pain{display:flex;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.pain .x{color:var(--sold);font-weight:800;flex:none}
+
+/* TOUR */
+.tour{background:var(--sand-2)}
+.tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;grid-template-areas:"intro device"}
+.tour-intro{grid-area:intro}
+.tour-device{grid-area:device;display:flex;justify-content:center}
+.tour-world-tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.3em .8em;border-radius:99px;margin-bottom:1rem}
+.tag-sell{background:var(--sea);color:#cfeef0} .tag-ops{background:var(--sunset);color:#fff}
+.tour-intro h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:.7rem}
+.tour-intro p{color:var(--ink-soft);font-size:1.06rem}
+.tour-ctrl{display:flex;align-items:center;gap:1rem;margin-top:1.8rem}
+.tour-ctrl button{border:1.5px solid var(--ink);background:transparent;width:46px;height:46px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:.15s}
+.tour-ctrl button:hover{background:var(--ink);color:var(--sand)}
+.tour-ctrl button:disabled{opacity:.3;cursor:default;background:transparent;color:inherit}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.2s}
+.dots i.on{background:var(--sunset);width:22px;border-radius:99px}
+.step-count{font-size:.8rem;color:var(--ink-soft);font-weight:600}
+.spotlight{outline:3px solid var(--sunset);outline-offset:3px;border-radius:14px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{outline-color:rgba(232,102,58,.35)}50%{outline-color:rgba(232,102,58,1)}}
+
+/* FEATURES split */
+.feat-split{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.feat-block{background:var(--foam);border:1px solid var(--line);border-radius:20px;padding:2rem;box-shadow:var(--shadow-sm)}
+.feat-block h3{font-size:1.5rem;margin:.4rem 0 1.3rem}
+.feat{display:flex;gap:.8rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat .fi{font-size:1.3rem;flex:none}
+.feat b{font-weight:700}
+.feat p{margin:.15rem 0 0;font-size:.88rem;color:var(--ink-soft)}
+
+/* HOW copropiedad */
+.how{background:var(--sea);color:#eafafa}
+.how .sec-head h2{color:#fff}
+.how .sec-head p{color:#bfe2e6}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2.6rem}
+.stp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:1.4rem}
+.stp .n{font-family:var(--serif);font-size:2rem;color:var(--gold)}
+.stp h4{margin:.4rem 0 .3rem;font-size:1.05rem;color:#fff}
+.stp p{font-size:.85rem;color:#bfe2e6}
+.paygain{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.pg{border-radius:16px;padding:1.6rem}
+.pg.pay{background:rgba(227,168,43,.16);border:1px solid rgba(242,193,78,.4)}
+.pg.gain{background:rgba(46,125,111,.2);border:1px solid rgba(46,125,111,.5)}
+.pg .world-tag{opacity:.9;color:#fff}
+.pg h4{font-family:var(--serif);font-size:1.5rem;color:#fff;margin:.3rem 0 .5rem}
+.pg p{color:#dff2f0;font-size:.92rem}
+
+/* STAGES */
+.stages{margin-top:1rem}
+.stbar{height:14px;background:var(--sand-2);border-radius:99px;overflow:hidden;margin:1.2rem 0 .6rem}
+.stbar i{display:block;height:100%;width:58%;background:linear-gradient(90deg,var(--gold),var(--sunset));border-radius:99px}
+.stage-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.stage{border:1px solid var(--line);border-radius:14px;padding:1.2rem;background:var(--foam)}
+.stage.now{border-color:var(--sunset);box-shadow:0 0 0 2px rgba(232,102,58,.15)}
+.stage .lb{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sunset)}
+.stage .pr{font-family:var(--serif);font-size:1.25rem;margin:.3rem 0}
+
+/* CTA */
+.cta{background:linear-gradient(160deg,var(--sunset),#b64a26);color:#fff;text-align:center;border-radius:26px;padding:3.4rem 2rem;box-shadow:var(--shadow)}
+.cta h2{font-size:clamp(2rem,4vw,3rem);color:#fff}
+.cta p{color:rgba(255,255,255,.92);max-width:44ch;margin:1rem auto 0;font-size:1.1rem}
+.cta .cta-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.cta .btn-primary{background:#fff;color:var(--sunset)}
+.cta .btn-ghost{border-color:rgba(255,255,255,.7)}
+
+footer{background:var(--sea-deep);color:#9fc3c8;text-align:center;padding:2.6rem 0;font-size:.86rem}
+footer .brand{justify-content:center;color:#fff;margin-bottom:.6rem}
+.disc{font-size:.72rem;color:var(--ink-soft);max-width:70ch;margin:1.2rem auto 0;text-align:center;line-height:1.5}
+.how .disc{color:#9fc3c8}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(8,49,59,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem}
+.modal.show{display:flex}
+.modal-card{background:var(--foam);border-radius:20px;padding:2.2rem;max-width:420px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.modal-card h3{font-size:1.6rem;margin-bottom:.6rem}
+.modal-card .close{margin-top:1.2rem}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:2.2rem;padding:3rem 0 3.4rem}
+  .worlds,.pains,.feat-split,.numbers{grid-template-columns:1fr}
+  .steps4,.stage-row{grid-template-columns:1fr 1fr}
+  .paygain{grid-template-columns:1fr}
+  .tour-grid{grid-template-columns:1fr;grid-template-areas:"intro" "device" "guide";gap:1.6rem}
+  .tour-guide{grid-area:guide;position:sticky;bottom:0;background:var(--sand-2);padding:1rem 0;z-index:10}
+  .tour-ctrl{margin-top:0;justify-content:center}
+}
+@media(max-width:560px){.steps4,.stage-row{grid-template-columns:1fr}}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="17" r="10" fill="#F2C14E"/><path d="M2 33c5-6 12-6 18-6s13 0 18 6" stroke="#E8663A" stroke-width="3" stroke-linecap="round"/><path d="M6 27c4-3 9-3 14-3s10 0 14 3" stroke="#0E4D5C" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Costa Joss
+    </div>
+    <div class="nav-links">
+      <a href="#dos">El proyecto</a>
+      <a href="#recorrido">Recorrido</a>
+      <a href="#plataforma">Plataforma</a>
+      <a href="#copropiedad">Copropiedad</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="btn btn-primary" href="#contacto">Quiero informes</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Acapulco Diamante · 12 habitaciones · 2 torres</span>
+      <h1>Un edificio.<br><span class="serif-i">Dos formas</span> de ganar.</h1>
+      <p class="sub">Sé dueño de una habitación de hotel en Acapulco Diamante —y decide si la rentas o la disfrutas. Nosotros operamos todo desde una sola plataforma.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-lg" onclick="startTour()">▶ Ver recorrido guiado</button>
+        <a class="btn btn-ghost btn-lg" href="#contacto">Quiero informes</a>
+      </div>
+      <div class="hero-badges">
+        <div><b>12</b> habitaciones · 2 torres</div>
+        <div><b>7</b> disponibles hoy</div>
+        <div><b>1</b> plataforma, todo el hotel</div>
+      </div>
+    </div>
+    <div class="device-col">
+      <div class="phone">
+        <div class="screen">
+          <div class="scr-top"><span>Costa Joss</span><span class="muted">9:41</span></div>
+          <div class="scr-body">
+            <div class="scr-page show" style="padding-top:8px">
+              <div class="pshero"><div class="sun2"></div><div class="wave"></div><div class="lbl"><span style="font-size:.6rem;opacity:.85">PREVENTA · ETAPA 1</span><b>Acapulco Diamante</b></div></div>
+              <div class="plano-head"><span style="font-weight:700;font-size:.8rem">Disponibilidad</span><span class="counter">7 de 12 libres</span></div>
+              <div class="units" style="grid-template-columns:1fr 1fr">
+                <div class="unit free"><span class="dot"></span><div class="nm">Marea</div><div class="mt">Torre 1 · 32 m²</div><div class="pr" style="color:var(--palm)">Disponible</div></div>
+                <div class="unit sold"><span class="dot"></span><div class="nm">Coral</div><div class="mt">Torre 1 · 28 m²</div><div class="pr" style="color:var(--sold)">Vendida</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- DOS NEGOCIOS -->
+<section id="dos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">El concepto</span>
+      <h2>El mismo edificio trabaja <span class="serif-i">dos veces</span>.</h2>
+      <p>Costa Joss son 12 habitaciones en dos torres, en Acapulco Diamante: cada cuarto tiene dueño. Mientras se completan las ventas —y para quien prefiere rentar la suya— opera como hotel. Una sola plataforma administra ambas cosas.</p>
+    </div>
+    <div class="worlds">
+      <div class="world-card sell">
+        <span class="world-tag">Vertiente 1 · Venta</span>
+        <h3>Compra tu habitación</h3>
+        <p>Adquieres una unidad y entras al régimen de copropiedad. Es tuya. Tú decides qué hacer con ella.</p>
+        <ul>
+          <li>Preventa por etapas</li>
+          <li>Réntala en el pool y recibe ingresos</li>
+          <li>O úsala tú cuando quieras</li>
+          <li>Solo pagas tu cuota de mantenimiento</li>
+        </ul>
+      </div>
+      <div class="world-card ops">
+        <span class="world-tag">Vertiente 2 · Operación</span>
+        <h3>Opera como hotel</h3>
+        <p>Reservas, huéspedes, ocupación, ingresos y gastos del inmueble —controlados desde un panel simple.</p>
+        <ul>
+          <li>Calendario de ocupación sin dobles reservas</li>
+          <li>Check-in / check-out en un toque</li>
+          <li>Ingresos vs. gastos del edificio</li>
+          <li>De ahí sale la cuota de cada copropietario</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAINS -->
+<section style="background:var(--foam)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Por qué hace falta</span>
+      <h2>Dos problemas que hoy <span class="serif-i">nadie</span> resuelve junto.</h2>
+    </div>
+    <div class="pains">
+      <div class="pain-col">
+        <h3>🏨 Administrar un hotel chico es un caos</h3>
+        <div class="pain"><span class="x">✕</span><span>Reservas en cuaderno o WhatsApp → dobles reservas.</span></div>
+        <div class="pain"><span class="x">✕</span><span>No sabes cuánto dejó el mes ni cuánto se fue en luz, agua e impermeabilización.</span></div>
+        <div class="pain"><span class="x">✕</span><span>Depender de estar en recepción para todo.</span></div>
+        <div class="pain"><span class="x">✕</span><span>Calcular a mano la cuota de mantenimiento de cada dueño.</span></div>
+      </div>
+      <div class="pain-col">
+        <h3>💸 Invertir en hotelería parecía inaccesible</h3>
+        <div class="pain"><span class="x">✕</span><span>Comprar un hotel completo: fuera del alcance de casi todos.</span></div>
+        <div class="pain"><span class="x">✕</span><span>No saber cómo se genera lo que recibes ni qué te cuesta mantener tu unidad.</span></div>
+        <div class="pain"><span class="x">✕</span><span>Rigidez: o rentas siempre, o no puedes usarla nunca.</span></div>
+        <div class="pain"><span class="x">✕</span><span>Cero visibilidad de en qué etapa va el proyecto.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOUR -->
+<section class="tour" id="recorrido">
+  <div class="wrap">
+    <div class="tour-grid">
+      <div class="tour-intro">
+        <span class="tour-world-tag tag-sell" id="tourTag">Vertiente 1 · Comprador</span>
+        <h2 id="tourTitle">Tu proyecto, en Acapulco Diamante</h2>
+        <p id="tourBody">Así ve un comprador el portal de Costa Joss desde su celular: el proyecto, sus dos torres y las habitaciones disponibles de un vistazo.</p>
+        <div class="tour-guide">
+          <div class="tour-ctrl">
+            <button id="prev" onclick="tourStep(tourI-1,true)" aria-label="Anterior">‹</button>
+            <button id="next" onclick="tourStep(tourI+1,true)" aria-label="Siguiente">›</button>
+            <div class="dots" id="dots"></div>
+            <span class="step-count" id="stepCount">Paso 1 de 8</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-device">
+        <div class="phone">
+          <div class="screen">
+            <div class="scr-top"><span id="scrTitle">Costa Joss</span><span class="muted">9:41</span></div>
+            <div class="scr-body">
+
+              <!-- PORTAL: hero -->
+              <div class="scr-page" data-scr="portal">
+                <div class="pshero" style="margin-top:8px"><div class="sun2"></div><div class="wave"></div><div class="lbl"><span style="font-size:.6rem;opacity:.85">PREVENTA · ETAPA 1</span><b>Acapulco Diamante</b></div></div>
+                <p class="muted" style="font-size:.72rem;margin:10px 0 4px">Un boutique de 12 habitaciones en dos torres, en Acapulco Diamante. Sé dueño de una.</p>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <div class="kpi" style="flex:1"><div class="k">Torres</div><div class="v" style="font-size:1.05rem">2</div></div>
+                  <div class="kpi" style="flex:1"><div class="k">Disponibles</div><div class="v" style="font-size:1.05rem">7 de 12</div></div>
+                </div>
+              </div>
+
+              <!-- PORTAL: plano -->
+              <div class="scr-page" data-scr="plano">
+                <div class="plano-head"><span class="mini-h">Elige tu habitación</span><span class="counter" id="cnt">7 de 12 libres</span></div>
+                <div class="units" id="unitGrid"></div>
+                <div class="legend"><span><i style="background:var(--palm)"></i>Disponible</span><span><i style="background:var(--hold)"></i>Apartada</span><span><i style="background:var(--sold)"></i>Vendida</span></div>
+              </div>
+
+              <!-- PORTAL: ficha -->
+              <div class="scr-page" data-scr="ficha">
+                <div class="ficha-img"><div class="sun2"></div></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+                  <span class="mini-h" id="fNm">Suite Marea</span><span class="pill free" id="fSt">Disponible</span>
+                </div>
+                <div class="spec"><span class="s" id="fTorre">Torre 1</span><span class="s" id="fM2">32 m²</span><span class="s" id="fVi">Vista al mar</span></div>
+                <div class="price-big" style="font-size:1.15rem">Precio a consultar</div>
+                <p class="muted" style="font-size:.68rem">Escríbenos y te compartimos precios y formas de pago.</p>
+                <button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="openModal()">Apartar esta habitación</button>
+              </div>
+
+              <!-- PORTAL: cómo se genera el retorno (sin montos) -->
+              <div class="scr-page" data-scr="calc">
+                <span class="mini-h">Tu retorno, sin misterio</span>
+                <p class="muted" style="font-size:.66rem;margin:2px 0 8px">Si rentas tu habitación, así se genera lo que recibes:</p>
+                <div class="flow">
+                  <div class="flow-step"><span class="fic">🛎️</span><div><b>Renta del hotel</b><p>Todo el edificio genera ingresos por hospedaje.</p></div></div>
+                  <div class="flow-op">−</div>
+                  <div class="flow-step"><span class="fic">⚙️</span><div><b>Operación</b><p>La administración se encarga de operar el hotel.</p></div></div>
+                  <div class="flow-op">−</div>
+                  <div class="flow-step"><span class="fic">🔧</span><div><b>Mantenimiento</b><p>Tu cuota de servicios: luz, agua, impermeabilización.</p></div></div>
+                  <div class="flow-eq">=</div>
+                  <div class="flow-step result"><span class="fic">🌅</span><div><b>Tu retorno</b><p>Se reparte por el valor de tu unidad, del pool de todo el hotel.</p></div></div>
+                </div>
+              </div>
+
+              <!-- PORTAL: flex renta/uso -->
+              <div class="scr-page" data-scr="flex">
+                <span class="mini-h">Tú decides</span>
+                <p class="muted" style="font-size:.68rem;margin:2px 0 8px">Es tu habitación. Cambia de opción cuando quieras.</p>
+                <div class="flow-step result" style="margin-bottom:8px"><span class="fic">🛎️</span><div><b>Réntala</b><p>Entra al pool de rentas del hotel. Recibes ingresos aunque no seas tú quien la ocupe.</p></div></div>
+                <div class="flow-step"><span class="fic">🏖️</span><div><b>Úsala tú</b><p>Aparta tus fechas en el calendario y disfruta tu habitación frente al mar cuando quieras.</p></div></div>
+              </div>
+
+              <!-- ADMIN: dashboard -->
+              <div class="scr-page" data-scr="dash">
+                <span class="mini-h">Hoy en Costa Joss</span>
+                <div class="kpis">
+                  <div class="kpi"><div class="k">Ocupación</div><div class="v">75%</div><div class="d up">▲ 9 de 12</div></div>
+                  <div class="kpi"><div class="k">Noches vendidas</div><div class="v">42</div><div class="d up">este mes</div></div>
+                  <div class="kpi"><div class="k">Reservas</div><div class="v">9</div><div class="d">próx. 7 días</div></div>
+                  <div class="kpi"><div class="k">Llegan hoy</div><div class="v">3</div><div class="d">2 salen</div></div>
+                </div>
+                <div class="muted" style="font-size:.6rem;font-weight:700;margin-top:10px">Ocupación últimos 14 días</div>
+                <div class="spark"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:90%"></i><i style="height:66%"></i><i style="height:78%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:82%"></i></div>
+                <div class="arrivals">
+                  <div class="arr"><div class="who"><b>Familia Ríos</b><div class="muted" style="font-size:.6rem">Suite Ola · 3 noches</div></div><button>Check-in</button></div>
+                </div>
+              </div>
+
+              <!-- ADMIN: calendario -->
+              <div class="scr-page" data-scr="cal">
+                <span class="mini-h">Ocupación de la semana</span>
+                <div class="cal">
+                  <div class="cal-grid" id="calGrid"></div>
+                  <div class="cal-legend"><span><i style="background:var(--blue)"></i>Reservada</span><span><i style="background:var(--palm)"></i>Ocupada</span><span><i style="background:var(--hold)"></i>Mantenim.</span></div>
+                </div>
+                <p class="muted" style="font-size:.64rem;margin-top:10px">Las 12 habitaciones de las dos torres, ahora como calendario. Arrastras una reserva y jamás encimas dos.</p>
+              </div>
+
+              <!-- ADMIN: finanzas -->
+              <div class="scr-page" data-scr="fin">
+                <span class="mini-h">Ingresos vs. gastos</span>
+                <div class="fin-bars">
+                  <div class="fin-col"><div class="bar inc" style="height:82%"></div><div class="lb">Ingresos</div></div>
+                  <div class="fin-col"><div class="bar exp" style="height:30%"></div><div class="lb">Gastos</div></div>
+                </div>
+                <div class="fin-line"><span>Luz · agua · gas</span><span class="ok">✓ al día</span></div>
+                <div class="fin-line"><span>Impermeabilización / obra</span><span class="ok">✓ al día</span></div>
+                <div class="fin-line"><span>Limpieza y servicios</span><span class="ok">✓ al día</span></div>
+                <div class="fin-line net"><span>El edificio deja</span><span style="color:var(--palm)">en positivo</span></div>
+                <div class="bridge">🔗 <b>Aquí se tocan las dos vertientes:</b> de estos gastos sale la <b>cuota de mantenimiento</b> que se prorratea a cada copropietario.</div>
+              </div>
+
+            </div>
+            <div class="scr-nav" id="scrNav">
+              <button data-go="portal" onclick="freeNav('portal')"><span class="ic">🏖️</span>Proyecto</button>
+              <button data-go="plano" onclick="freeNav('plano')"><span class="ic">🗺️</span>Habit.</button>
+              <button data-go="calc" onclick="freeNav('calc')"><span class="ic">🌅</span>Retorno</button>
+              <button data-go="dash" onclick="freeNav('dash')"><span class="ic">📊</span>Panel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMA -->
+<section id="plataforma">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Qué incluye</span>
+      <h2>Una plataforma, <span class="serif-i">los dos negocios</span>.</h2>
+      <p>Lo que ve el comprador y lo que usa quien opera el hotel —construido a la medida de Costa Joss.</p>
+    </div>
+    <div class="feat-split">
+      <div class="feat-block">
+        <span class="world-tag" style="color:var(--sea)">Portal público · Venta</span>
+        <h3>Para atraer y cerrar compradores</h3>
+        <div class="feat"><span class="fi">🗺️</span><div><b>Plano interactivo de unidades</b><p>Las 12 habitaciones de las dos torres con estatus en vivo: disponible, apartada, vendida.</p></div></div>
+        <div class="feat"><span class="fi">🌅</span><div><b>Cómo se genera tu retorno</b><p>El prospecto entiende la mecánica: renta del hotel, operación y mantenimiento. Claro, sin promesas.</p></div></div>
+        <div class="feat"><span class="fi">🏷️</span><div><b>Etapas de preventa</b><p>El precio sube por etapa: crea urgencia y premia al que entra antes.</p></div></div>
+        <div class="feat"><span class="fi">📝</span><div><b>Apartado y captura de interés</b><p>El interesado aparta su habitación; el lead te llega listo para dar seguimiento.</p></div></div>
+      </div>
+      <div class="feat-block">
+        <span class="world-tag" style="color:var(--sunset)">Panel interno · Operación</span>
+        <h3>Para operar el hotel sin fricción</h3>
+        <div class="feat"><span class="fi">📅</span><div><b>Calendario de ocupación</b><p>Rejilla habitación × día. Arrastras reservas, nunca encimas dos.</p></div></div>
+        <div class="feat"><span class="fi">🛎️</span><div><b>Check-in / check-out en un toque</b><p>Llegadas y salidas del día, sin depender de estar en recepción.</p></div></div>
+        <div class="feat"><span class="fi">💰</span><div><b>Ingresos vs. gastos del inmueble</b><p>Hospedaje contra luz, agua e impermeabilización. Sabes qué deja el edificio.</p></div></div>
+        <div class="feat"><span class="fi">🧮</span><div><b>Cuota de mantenimiento automática</b><p>Los gastos se prorratean solos a cada copropietario según su unidad.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COPROPIEDAD -->
+<section class="how" id="copropiedad">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:var(--gold)">Cómo funciona</span>
+      <h2>Ser dueño de una habitación, <span class="serif-i">explicado</span>.</h2>
+      <p>Compras tu unidad, entras a la copropiedad y decides: rentarla o usarla. Sencillo.</p>
+    </div>
+    <div class="steps4">
+      <div class="stp"><div class="n">1</div><h4>Compras tu unidad</h4><p>Adquieres una habitación y entras al régimen de propiedad en condominio. Queda a tu nombre.</p></div>
+      <div class="stp"><div class="n">2</div><h4>Opera como hotel</h4><p>Mientras se venden las demás —y si tú rentas la tuya— el edificio funciona como hotel administrado.</p></div>
+      <div class="stp"><div class="n">3</div><h4>Rentas o usas</h4><p>Métela al pool de rentas y recibe ingresos, o bloquea tus fechas y disfrútala. Tú eliges.</p></div>
+      <div class="stp"><div class="n">4</div><h4>Solo cubres tu cuota</h4><p>Pagas el mantenimiento proporcional de tu unidad; la operación del hotel lo compensa.</p></div>
+    </div>
+    <div class="paygain">
+      <div class="pg pay">
+        <span class="world-tag">Tú pagas</span>
+        <h4>Cuota de mantenimiento</h4>
+        <p>Tu parte proporcional de luz, agua, impermeabilización, áreas comunes y fondo de reserva. Transparente y calculada por la plataforma.</p>
+      </div>
+      <div class="pg gain">
+        <span class="world-tag">Tú recibes</span>
+        <h4>Tu parte del pool de rentas</h4>
+        <p>Los ingresos salen de <em>todo</em> el hotel y se reparten por el valor de tu unidad —no dependen de que la tuya esté ocupada.</p>
+      </div>
+    </div>
+    <p class="disc">La operación se rige por el régimen de propiedad en condominio y su reglamento. Precios, formas de pago y disponibilidad se comparten a solicitud y están sujetos a cambio. Imágenes de referencia.</p>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Preventa</span>
+      <h2>Entra en la <span class="serif-i">mejor etapa</span>.</h2>
+      <p>El precio sube conforme avanza el proyecto. Hoy estamos en la Etapa 1 —precio de oportunidad.</p>
+    </div>
+    <div class="stages">
+      <div class="stbar"><i></i></div>
+      <div class="muted" style="font-size:.82rem">7 de 12 habitaciones disponibles</div>
+      <div class="stage-row">
+        <div class="stage now"><div class="lb">Etapa 1 · Hoy</div><div class="pr">Precio de oportunidad</div><p class="muted" style="font-size:.85rem">El mejor precio del proyecto. Entras antes que nadie.</p></div>
+        <div class="stage"><div class="lb">Etapa 2</div><div class="pr">El precio sube</div><p class="muted" style="font-size:.85rem">Al avanzar la obra y las ventas.</p></div>
+        <div class="stage"><div class="lb">Entrega</div><div class="pr">Valor final</div><p class="muted" style="font-size:.85rem">Precio de mercado al terminar el proyecto.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="cta">
+      <h2>¿Hablamos de Costa Joss?</h2>
+      <p>Te mostramos el proyecto completo, las habitaciones disponibles y la plataforma que lo administra.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" id="waCta" target="_blank" rel="noopener">Quiero informes por WhatsApp</a>
+        <button class="btn btn-ghost btn-lg" onclick="startTour()">Volver a ver el recorrido</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="17" r="10" fill="#F2C14E"/><path d="M2 33c5-6 12-6 18-6s13 0 18 6" stroke="#E8663A" stroke-width="3" stroke-linecap="round"/><path d="M6 27c4-3 9-3 14-3s10 0 14 3" stroke="#0E4D5C" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Costa Joss
+    </div>
+    <div>Hotel boutique en Acapulco Diamante · Copropiedad + operación</div>
+    <div class="disc">Maqueta de proyecto. Nombres de habitaciones y datos mostrados son ilustrativos y sujetos a definición. Precios y disponibilidad se comparten a solicitud.</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div style="font-size:2.4rem">🏖️</div>
+    <h3>¡Habitación apartada!</h3>
+    <p class="muted">En la versión real, tus datos llegan al equipo de Costa Joss y te contactan para formalizar. Esto es una demostración.</p>
+    <button class="btn btn-primary close" onclick="closeModal()">Entendido</button>
+  </div>
+</div>
+
+<script>
+// ---- WhatsApp (editable) ----
+var WA="525545450644";
+var WA_URL="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero informes sobre Costa Joss (habitaciones en preventa y la plataforma).");
+document.getElementById("waCta").href=WA_URL;
+
+// ---- Las 12 habitaciones (2 torres) ----
+var UNITS=[
+  {nm:"Marea",     torre:1, st:"free", m2:"32 m²", vi:"Vista al mar"},
+  {nm:"Coral",     torre:1, st:"sold", m2:"28 m²", vi:"Jardín"},
+  {nm:"Arena",     torre:1, st:"free", m2:"30 m²", vi:"Vista parcial"},
+  {nm:"Palmar",    torre:1, st:"hold", m2:"34 m²", vi:"Vista al mar"},
+  {nm:"Ola",       torre:1, st:"free", m2:"38 m²", vi:"Vista al mar"},
+  {nm:"Caleta",    torre:1, st:"sold", m2:"30 m²", vi:"Jardín"},
+  {nm:"Brisa",     torre:1, st:"free", m2:"36 m²", vi:"Vista al mar"},
+  {nm:"Poniente",  torre:1, st:"hold", m2:"40 m²", vi:"Penthouse"},
+  {nm:"Bahía",     torre:1, st:"free", m2:"33 m²", vi:"Vista al mar"},
+  {nm:"Diamante",  torre:2, st:"free", m2:"42 m²", vi:"Penthouse"},
+  {nm:"Acantilado",torre:2, st:"sold", m2:"35 m²", vi:"Vista al mar"},
+  {nm:"Horizonte", torre:2, st:"free", m2:"38 m²", vi:"Vista al mar"}
+];
+var STLBL={free:"Disponible",hold:"Apartada",sold:"Vendida"};
+var STCLS={free:"free",hold:"hold",sold:"sold"};
+function buildGrid(){
+  var g=document.getElementById("unitGrid"),h="",free=0;
+  [1,2].forEach(function(t){
+    var us=UNITS.filter(function(u){return u.torre===t});
+    h+='<div class="torre-h"><span>Torre '+t+'</span><span class="muted">'+us.length+' habitaciones</span></div>';
+    us.forEach(function(u){
+      var gi=UNITS.indexOf(u);
+      if(u.st==="free")free++;
+      var col=u.st==="free"?"var(--palm)":(u.st==="sold"?"var(--sold)":"var(--hold)");
+      h+='<button class="unit '+u.st+'" onclick="showFicha('+gi+')"><span class="dot"></span><div class="nm">'+u.nm+'</div><div class="mt">'+u.m2+' · '+u.vi+'</div><div class="pr" style="color:'+col+'">'+STLBL[u.st]+'</div></button>';
+    });
+  });
+  g.innerHTML=h;
+  document.getElementById("cnt").textContent=free+" de "+UNITS.length+" libres";
+}
+function showFicha(i){
+  var u=UNITS[i];
+  document.getElementById("fNm").textContent="Suite "+u.nm;
+  document.getElementById("fTorre").textContent="Torre "+u.torre;
+  document.getElementById("fM2").textContent=u.m2;
+  document.getElementById("fVi").textContent=u.vi;
+  var st=document.getElementById("fSt");
+  st.textContent=STLBL[u.st]; st.className="pill "+STCLS[u.st];
+  gotoScreen("ficha");
+}
+
+// ---- Calendario admin ----
+function buildCal(){
+  var rooms=["Marea","Arena","Ola","Diamante","Horizonte"];
+  var pat=[ ["res","res","occ","occ","occ","",""],
+            ["","occ","occ","occ","","res","res"],
+            ["occ","occ","occ","occ","occ","occ","occ"],
+            ["","","mnt","mnt","","",""],
+            ["res","res","","","occ","occ","occ"] ];
+  var days=["L","M","M","J","V","S","D"];
+  var h='<div class="hd"></div>';
+  days.forEach(function(d){h+='<div class="hd">'+d+'</div>'});
+  rooms.forEach(function(r,ri){
+    h+='<div class="rm">'+r+'</div>';
+    pat[ri].forEach(function(c){h+='<div class="cal-cell '+c+'"></div>'});
+  });
+  document.getElementById("calGrid").innerHTML=h;
+}
+
+// ---- Screen manager ----
+var pages={};
+document.querySelectorAll(".scr-page[data-scr]").forEach(function(p){pages[p.getAttribute("data-scr")]=p});
+var SCR_TITLE={portal:"Costa Joss",plano:"Habitaciones",ficha:"Detalle",calc:"Tu retorno",flex:"Tu unidad",dash:"Panel · Hoy",cal:"Calendario",fin:"Finanzas"};
+var NAVMAP={portal:"portal",plano:"plano",ficha:"plano",flex:"calc",calc:"calc",dash:"dash",cal:"dash",fin:"dash"};
+function gotoScreen(scr){
+  for(var k in pages) pages[k].classList.remove("show");
+  if(pages[scr]) pages[scr].classList.add("show");
+  document.getElementById("scrTitle").textContent=SCR_TITLE[scr]||"Costa Joss";
+  document.querySelectorAll("#scrNav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===NAVMAP[scr])});
+}
+function freeNav(scr){ clearSpot(); gotoScreen(scr); }
+
+// ---- Tour ----
+var TOUR=[
+  {scr:"portal",world:"sell",tag:"Vertiente 1 · Comprador",title:"Tu proyecto, en Acapulco Diamante",body:"Así ve un comprador el portal de Costa Joss desde su celular: el proyecto, sus dos torres y las habitaciones disponibles de un vistazo."},
+  {scr:"plano",world:"sell",tag:"Vertiente 1 · Comprador",title:"Elige tu habitación",body:"Las 12 unidades en dos torres, con su estatus en vivo —verde disponible, ámbar apartada, arcilla vendida. El contador ‘7 de 12 libres’ crea urgencia real.",spot:"#unitGrid"},
+  {scr:"ficha",world:"sell",tag:"Vertiente 1 · Comprador",title:"Todo sobre tu unidad",body:"Toca una habitación y ves su torre, metros, vista y estatus. Desde aquí se aparta en un toque —el precio se lo compartes tú en el seguimiento."},
+  {scr:"calc",world:"sell",tag:"Vertiente 1 · Comprador",title:"Tu retorno, sin misterio",body:"Al comprador le mostramos cómo se genera su retorno si renta: la renta del hotel, menos la operación y el mantenimiento. La mecánica clara —los montos se definen contigo."},
+  {scr:"flex",world:"sell",tag:"Vertiente 1 · Comprador",title:"Réntala o úsala tú",body:"El diferenciador de Costa Joss: métela al pool de rentas y recibe ingresos, o bloquea tus fechas y disfrútala. Tú decides, cuando quieras."},
+  {scr:"dash",world:"ops",tag:"Vertiente 2 · Administrador",title:"Tu hotel en tiempo real",body:"Cambiamos de mundo: el panel de operación. Ocupación, noches vendidas y quién llega hoy —sin depender de estar en recepción."},
+  {scr:"cal",world:"ops",tag:"Vertiente 2 · Administrador",title:"Sin dobles reservas",body:"Las 12 habitaciones de las dos torres, ahora como calendario de ocupación. Arrastras una reserva y jamás encimas dos."},
+  {scr:"fin",world:"ops",tag:"Vertiente 2 · Administrador",title:"Ingresos vs. gastos",body:"Lo que deja el hotel contra lo que cuesta mantenerlo. Y el puente clave: de estos gastos sale la cuota de cada copropietario. Las dos vertientes, un solo sistema."}
+];
+var tourI=0, spotEl=null;
+function clearSpot(){ if(spotEl){spotEl.classList.remove("spotlight");spotEl=null;} }
+function tourStep(i,scroll){
+  if(i<0||i>=TOUR.length){ if(i>=TOUR.length){document.getElementById("contacto").scrollIntoView({behavior:"smooth"});} return; }
+  tourI=i; var t=TOUR[i];
+  clearSpot();
+  gotoScreen(t.scr);
+  document.getElementById("tourTitle").textContent=t.title;
+  document.getElementById("tourBody").textContent=t.body;
+  var tag=document.getElementById("tourTag");
+  tag.textContent=t.tag; tag.className="tour-world-tag "+(t.world==="sell"?"tag-sell":"tag-ops");
+  document.getElementById("stepCount").textContent="Paso "+(i+1)+" de "+TOUR.length;
+  document.getElementById("prev").disabled=(i===0);
+  var d=""; TOUR.forEach(function(_,k){d+='<i class="'+(k===i?"on":"")+'"></i>'}); document.getElementById("dots").innerHTML=d;
+  if(t.spot){ var el=document.querySelector(t.spot); if(el){el.classList.add("spotlight");spotEl=el;} }
+  if(scroll && window.innerWidth<=900){ document.querySelector(".tour-device").scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+function startTour(){
+  document.getElementById("recorrido").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){tourStep(0,false)},400);
+}
+
+// ---- Modal ----
+function openModal(){document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeModal();
+  if(document.getElementById("recorrido").getBoundingClientRect().top<300){
+    if(e.key==="ArrowRight")tourStep(tourI+1,false);
+    if(e.key==="ArrowLeft")tourStep(tourI-1,false);
+  }
+});
+
+// ---- init ----
+buildGrid(); buildCal(); tourStep(0,false);
+</script>
